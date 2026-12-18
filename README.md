@@ -1,5 +1,9 @@
 # LMS UMM — Quiz Clarity
 
+**Tautan peserta uji UX** · [https://project-ri-1.vercel.app](https://project-ri-1.vercel.app)
+
+Peserta dapat membuka prototipe di browser ponsel atau komputer tanpa login. Halaman awal menampilkan detail kuis berstatus **Terbuka**.
+
 > **Prototipe Web Responsif Mobile-First: Perbaikan Kejelasan Informasi & Status Kuis LMS UMM**  
 > Mata Kuliah: **Rekayasa Interaksi** (Worksheet 08 — *From Insight to Requirement*)  
 > Persona Pengguna: **Rian Pratama** (Mahasiswa Semester 4, 20 tahun)  
@@ -20,27 +24,37 @@ Berdasarkan dokumen `PRD_QuizClarity_LMS_UMM_v1.0.md`, proyek ini merekayasa ula
 
 ## 2. Cara Menjalankan Aplikasi
 
-Pastikan Node.js (versi 18+) dan npm telah terpasang di komputer Anda.
+### Pengujian UX di Vercel
 
-### Instalasi Dependensi
-```bash
-npm install
-```
+1. Bagikan tautan peserta di bagian atas README. Contoh tugas pembuka untuk peserta adalah *“Lihat apakah kuis ini bisa kamu kerjakan sekarang. Ceritakan apa yang membantumu mengambil keputusan.”*
+2. Untuk menguji alur pengerjaan, minta peserta mengerjakan kuis sampai selesai. Amati apakah mereka memahami kapan waktu mulai berjalan dan berapa kesempatan yang tersisa setelah jawaban dikumpulkan.
+3. Untuk menguji kondisi lain, fasilitator dapat membuka **Simulator Pengujian PRD** di kanan bawah, memilih skenario dari matriks pada bagian 3, lalu menutup panel sebelum menyerahkan perangkat.
+4. Catat hasil pengamatan sebelum memuat ulang halaman. Jawaban, nilai, dan riwayat percobaan hanya tersimpan selama sesi halaman. Muat ulang untuk memulai sesi peserta berikutnya dari kondisi awal.
 
-### Menjalankan Development Server
+### Pengembangan lokal
+
+Proyek ini telah diuji dengan Node.js 24.12.0 dan npm. Jalankan perintah berikut dari direktori proyek.
+
 ```bash
+npm ci
 npm run dev
 ```
-Buka browser pada alamat yang ditampilkan: `http://localhost:5173/`
+
+Buka alamat lokal yang ditampilkan Vite di terminal.
 
 ### Menjalankan Pengujian Otomatis (Vitest)
+
 ```bash
 npm test
 ```
 
 ### Build Produksi
+
+Proyek Vercel `project-ri-1` terhubung ke repositori GitHub `SukmadiArdi/Project-RI-1`. Untuk memeriksa versi produksi secara lokal, buat hasil build di `dist/` lalu buka alamat pratinjau yang ditampilkan di terminal.
+
 ```bash
 npm run build
+npm run preview
 ```
 
 ---
@@ -88,8 +102,8 @@ Aplikasi ini menyertakan panel mengambang (**"Simulator Pengujian PRD"**) di poj
 4. **Simulasi Offline / Gangguan Jaringan (S8):**
    - Menguji tampilan kegagalan jaringan dan tombol pemulihan *"Coba Muat Ulang"*.
 5. **FR-08: Riwayat Akses Kuis (Access Audit Trail):**
-   - Klik tombol **"Riwayat (FR-08)"** di navbar atas untuk melihat catatan log akses server (waktu WIB, status kuis, IP address, user agent).
-   - Dilengkapi tombol **"Salin Bukti Resmi Dosen"** untuk menghasilkan teks bukti akses sah tanpa perlu screenshot manual.
+   - Klik tombol **"Riwayat (FR-08)"** di navbar atas untuk melihat riwayat simulasi pada sesi tersebut. Waktu mengacu pada jam simulator dan alamat IP menggunakan data contoh.
+   - Tombol **"Salin Bukti Resmi Dosen"** menyalin ringkasan riwayat untuk skenario pengujian.
 6. **Simulasi Pengerjaan Kuis (Post S9):**
    - Setelah menekan *"Ya, Mulai"* pada modal S9, pengguna diarahkan ke simulasi pengerjaan kuis interaktif dengan timer 12 menit yang berjalan mundur, butir soal seputar Rekayasa Interaksi, dan formulir pengumpulan jawaban yang langsung mencatat nilai dan memperbarui state ke S5 (*Kesempatan Habis*).
 
